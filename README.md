@@ -123,6 +123,8 @@ GitHub Pages 上的一切都是公开的、能被搜索引擎收录的。**不�
 
 整个流程：**建仓库 → 改地址配置 → 推代码 → 开 Pages → 等 Actions → 访问**。全程在浏览器 + 终端里完成，不需要买服务器。
 
+> **当前状态**：这个项目已经部署上线，地址是 <https://zlnm2008.github.io/>，对应仓库 `zlnm2008/zlnm2008.github.io`。`astro.config.mjs` 已按这个仓库填好，远程仓库 `origin` 也已关联。下面的步骤保留作为说明：**以后改内容只需要按「7. 以后怎么更新」提交并 push**，其余步骤只有换账号/换仓库名时才需要重做。如果 Actions 里出现 `pages build and deployment` 失败而 `Deploy to GitHub Pages` 成功，按「4. 开启 Pages」把 Source 改成 **GitHub Actions** 即可（见常见问题）。
+
 ### 1. 新建仓库
 
 登录 [github.com](https://github.com)，点右上角 **+ → New repository**。
@@ -158,7 +160,7 @@ export default defineConfig({
 
 ### 3. 把代码推送到 GitHub
 
-项目目录已经初始化好 Git 仓库，并在本地做好了一次初始提交（提交作者暂时是占位信息，不影响使用）。在项目目录里打开终端，依次执行（每行回车一次）：
+项目目录已经初始化好 Git 仓库并做好了初始提交，提交作者是 `zlnm2008`，远程仓库 `origin` 也已关联到 `https://github.com/zlnm2008/zlnm2008.github.io.git`。**本仓库不需要重复执行下面的 2)、3)**；这里保留完整命令，方便你在换电脑、换仓库名或重新开始时对照使用。在项目目录里打开终端，依次执行（每行回车一次）：
 
 ```bash
 # 1) 设置提交身份（只需一次；换成你自己的名字和注册 GitHub 用的邮箱）
@@ -187,6 +189,8 @@ git push -u origin main
 - **Source** 选 **GitHub Actions**（不要选 Deploy from a branch，也不要选 Jekyll 模板）。
 
 保存后不需要其他操作。
+
+> 本仓库目前是通过首次推送时 GitHub 自动开启的 Pages（Source 还是 Deploy from a branch），站点已经能正常访问；但这样每次推送都会多跑一个会失败的 `pages build and deployment`。**请到 Settings → Pages 把 Source 改成 GitHub Actions**，以后 Actions 里就只剩 `Deploy to GitHub Pages` 一个工作流。
 
 ### 5. 等待自动部署
 
@@ -231,6 +235,8 @@ git push
 - **Actions 在 `setup-node` 或构建时报 Node 版本错误**：工作流已用 Node 24；Astro 7 需要 Node 22.23.4 以上，本地开发也请装 24 LTS。
 - **仓库是 Private 导致 Pages 不可用**：免费账号请把仓库改成 Public（Settings → 最下方 Danger Zone → Change visibility）。
 - **`git push` 被拒绝（rejected / non-fast-forward）**：先 `git pull --rebase origin main`，再 `git push`。
+- **`git push` 报 SSL / schannel / `SEC_E_NO_CREDENTIALS` 之类的错误**：多半是代理、加速器（如 Watt Toolkit / GitHub 加速工具）或系统证书造成的。先关掉这类工具后重试；还不行再检查系统时间是否准确。部署本项目时本机开着加速器，是临时用 `git -c http.sslBackend=openssl` + 系统里该工具的根证书完成的，普通用户一般不需要这样做。
+- **Actions 里 `pages build and deployment` 红叉、但 `Deploy to GitHub Pages` 是绿勾**：页面其实已经正常上线。按第 4 步把 Pages 的 Source 改成 **GitHub Actions**，这个多余的工作流以后就不会再跑。
 - **本地 `npm run dev` 打开 404**：如果用了方案 B（`base` 不为 `/`），本地地址是 `http://localhost:4321/仓库名/`。
 
 ---
