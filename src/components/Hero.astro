@@ -1,0 +1,43 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+
+const facts = [
+  { label: '学校', value: site.school },
+  { label: '专业', value: site.major },
+  { label: '年级', value: site.grade },
+  { label: '状态', value: site.status },
+];
+---
+
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero__meta">
+    <span class="label hero__meta-item">
+      <span class="square" aria-hidden="true"></span>个人主页 / PORTFOLIO
+    </span>
+    <span class="label hero__meta-item">{site.nameEn} · {year}</span>
+  </div>
+
+  <h1 class="hero__name" id="hero-title">
+    {site.name}<span class="dot" aria-hidden="true">.</span>
+  </h1>
+
+  <div class="grid hero__body">
+    <p class="hero__tagline">{site.tagline}</p>
+    <dl class="hero__facts">
+      {facts.map((fact) => (
+        <div>
+          <dt class="label">{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <div class="hero__foot">
+    <a class="btn" href="#projects">查看项目 <span class="btn__arrow" aria-hidden="true">↓</span></a>
+    <a class="text-link" href="#contact">联系方式</a>
+    <a class="text-link hero__mail" href={`mailto:${site.email}`}>{site.email}</a>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+{
+  "name": "personal-homepage",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Swiss-style personal homepage built with Astro, ready for GitHub Pages.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "astro": "^7.5.3"
+  }
+}

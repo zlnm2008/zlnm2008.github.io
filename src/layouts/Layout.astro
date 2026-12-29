@@ -1,0 +1,36 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+const base = import.meta.env.BASE_URL;
+
+/** 拼接站内资源路径：兼容 base 为 '/' 和 '/仓库名' 两种情况 */
+const asset = (path: string) =>
+  `${base.endsWith('/') ? base : `${base}/`}${path.replace(/^\//, '')}`;
+
+const favicon = asset('favicon.svg');
+const pageTitle = `${site.name} · 个人主页`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={site.description} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#f2efe8" />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <slot />
+  </body>
+</html>

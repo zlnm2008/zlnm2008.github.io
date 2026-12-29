@@ -1,0 +1,35 @@
+---
+import { site } from '../data/site';
+import SectionHead from './SectionHead.astro';
+---
+
+<section class="section" id="learning" aria-labelledby="learning-title">
+  <div class="wrap">
+    <SectionHead no="03" title="学习轨迹" en="Learning" id="learning-title" />
+    <div class="grid learning__grid">
+      <div class="learning__timeline">
+        <ol class="timeline">
+          {site.timeline.map((item) => (
+            <li class="timeline__item">
+              <span class="timeline__date">{item.date}</span>
+              <div>
+                <h3 class="timeline__title">{item.title}</h3>
+                <p class="timeline__desc">{item.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="learning__skills">
+        {site.skills.map((group) => (
+          <div class="skills__group">
+            <h3 class="skills__label label">{group.label}</h3>
+            <ul class="skills__list">
+              {group.items.map((skill) => <li class="skills__item">{skill}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+import { site } from '../data/site';
+import SectionHead from './SectionHead.astro';
+---
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <SectionHead no="01" title="关于我" en="About" id="about-title" />
+    <div class="grid about__grid">
+      <div class="about__main">
+        <p class="about__lead">{site.about.lead}</p>
+        {site.about.paragraphs.map((paragraph) => <p class="about__text">{paragraph}</p>)}
+      </div>
+      <aside class="about__side" aria-label="基本信息">
+        <dl>
+          {site.about.facts.map((fact) => (
+            <div class="fact">
+              <dt class="label fact__label">{fact.label}</dt>
+              <dd class="fact__value">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="about__open">
+          <span class="square" aria-hidden="true"></span>
+          <span>开放交流中 —— 欢迎聊聊学习方法、项目想法，或者任何你觉得有意思的事。</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

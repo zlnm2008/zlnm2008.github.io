@@ -1,0 +1,67 @@
+---
+import { site } from '../data/site';
+import SectionHead from './SectionHead.astro';
+
+const giscus = site.giscus;
+const giscusReady = Boolean(giscus.repo && giscus.repoId && giscus.categoryId);
+---
+
+<section class="section" id="guestbook" aria-labelledby="guestbook-title">
+  <div class="wrap">
+    <SectionHead no="05" title="留言板" en="Guestbook" id="guestbook-title" />
+    <p class="guestbook__intro">
+      {giscusReady
+        ? '路过的话，留句话再走吧。留言板基于 GitHub Discussions，用 GitHub 账号登录即可发言。'
+        : '路过的话，留句话再走吧。这里接入了 Giscus 留言板 —— 访客用 GitHub 账号登录即可留言，留言数据存在这个仓库的 Discussions 里，免费、免维护，也不需要我搭后端。'}
+    </p>
+    <div class="guestbook__box">
+      {giscusReady ? (
+        <div class="giscus" />
+      ) : (
+        <div class="guestbook__placeholder">
+          <h3 class="guestbook__title">
+            <span class="square" aria-hidden="true"></span>留言板还没接通（站点上线前，按下面三步开启）
+          </h3>
+          <p>当前展示的是占位说明：等代码部署到 GitHub 后，花几分钟就能让留言板真正可用。</p>
+          <ol class="guestbook__steps">
+            <li>
+              在 GitHub 仓库的 <strong>Settings → General → Features</strong> 里勾选 <strong>Discussions</strong>，并新建一个 <strong>Announcements</strong> 分类。
+            </li>
+            <li>
+              打开 <strong>giscus.app</strong>，填入仓库名，确认页面上的 repoId、categoryId，并记下仓库是否公开。
+            </li>
+            <li>
+              把得到的值填进 <code>src/data/site.ts</code> 的 <code>giscus</code> 字段，提交推送，留言板就会自动出现。
+            </li>
+          </ol>
+          <p class="guestbook__hint">详细步骤见项目里的 README.md。</p>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ giscusReady, giscus }}>
+  if (giscusReady) {
+    var giscusScript = document.createElement('script');
+    giscusScript.src = 'https://giscus.app/client.js';
+    giscusScript.setAttribute('data-repo', giscus.repo);
+    giscusScript.setAttribute('data-repo-id', giscus.repoId);
+    giscusScript.setAttribute('data-category', giscus.category);
+    giscusScript.setAttribute('data-category-id', giscus.categoryId);
+    giscusScript.setAttribute('data-mapping', 'pathname');
+    giscusScript.setAttribute('data-strict', '0');
+    giscusScript.setAttribute('data-reactions-enabled', '1');
+    giscusScript.setAttribute('data-emit-metadata', '0');
+    giscusScript.setAttribute('data-input-position', 'top');
+    giscusScript.setAttribute('data-theme', 'light');
+    giscusScript.setAttribute('data-lang', 'zh-CN');
+    giscusScript.setAttribute('data-loading', 'lazy');
+    giscusScript.setAttribute('crossorigin', 'anonymous');
+    giscusScript.async = true;
+    var giscusContainer = document.querySelector('.giscus');
+    if (giscusContainer) {
+      giscusContainer.appendChild(giscusScript);
+    }
+  }
+</script>

@@ -1,0 +1,38 @@
+---
+import { site } from '../data/site';
+import SectionHead from './SectionHead.astro';
+---
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <SectionHead no="02" title="项目与作品" en="Selected Works" id="projects-title" />
+    <div class="projects__grid">
+      {site.projects.map((project) => (
+        <article class="project">
+          <div class="project__top">
+            <span class="project__no" aria-hidden="true">{project.no}</span>
+            {project.sample && <span class="project__badge">示例 SAMPLE</span>}
+          </div>
+          <h3 class="project__title">
+            {project.link ? (
+              <a href={project.link} target="_blank" rel="noopener noreferrer">
+                {project.title}
+                <span class="project__arrow" aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              project.title
+            )}
+          </h3>
+          <p class="project__desc">{project.description}</p>
+          <div class="project__foot">
+            <ul class="tags" aria-label="用到的技术">
+              {project.tags.map((tag) => <li class="tag">{tag}</li>)}
+            </ul>
+            <span class="project__year">{project.year}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="projects__note">更多作品整理中，敬请期待。</p>
+  </div>
+</section>
